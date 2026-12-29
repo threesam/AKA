@@ -35,29 +35,24 @@
     </style>
 
     <!-- DNS prefetch for external domains -->
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
     <link rel="dns-prefetch" href="https://cdn.sanity.io" />
     <link rel="dns-prefetch" href="https://analytics.sixtom.com" />
 
-    <!-- Google Fonts - Optimized loading -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Start both above-the-fold faces with the document. -->
     <link
       rel="preload"
-      href="https://fonts.googleapis.com/css2?family=Anton:wght@400&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap"
-      as="style"
-      onload="
-        this.onload = null;
-        this.rel = 'stylesheet';
-      "
+      as="font"
+      type="font/woff2"
+      href="%sveltekit.assets%/fonts/josefinsans-v34-latin.woff2"
+      crossorigin
     />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Anton:wght@400&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="%sveltekit.assets%/fonts/anton-v27-latin.woff2"
+      crossorigin
+    />
 
     <!-- favicon -->
     <link
