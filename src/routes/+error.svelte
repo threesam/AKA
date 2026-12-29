@@ -1,9 +1,10 @@
 <script>
+  import { page } from "$app/state";
   import ParticleCanvas from "#lib/components/ParticleCanvas.svelte";
   import Banner from "#lib/components/Banner.svelte";
   import CtaButton from "#lib/components/CtaButton.svelte";
 
-  let { error, status } = $props();
+  const { error, status } = $derived(page);
 
   const isDevelopment = process.env.NODE_ENV === "development";
 
