@@ -1,11 +1,11 @@
 <script>
   import { blur } from "svelte/transition";
-  import SEO from "$lib/components/SEO.svelte";
-  import Banner from "$lib/components/Banner.svelte";
-  import ParticleCanvas from "$lib/components/ParticleCanvas.svelte";
-  import BackButton from "$lib/components/BackButton.svelte";
-  import PortableText from "$lib/components/PortableText.svelte";
-  import { generateStructuredDataHTML } from "$lib/utils/structuredData";
+  import SEO from "#lib/components/SEO.svelte";
+  import Banner from "#lib/components/Banner.svelte";
+  import ParticleCanvas from "#lib/components/ParticleCanvas.svelte";
+  import BackButton from "#lib/components/BackButton.svelte";
+  import PortableText from "#lib/components/PortableText.svelte";
+  import { generateStructuredDataHTML } from "#lib/utils/structuredData.js";
 
   let { data } = $props();
   let selected = $state("aka");
@@ -48,11 +48,11 @@
       <div class="mb-8">
         <div class="flex gap-4 mb-6 px-6">
           <button
-            class={selected === "aka" ? "selected" : ""}
+            aria-pressed={selected === "aka"}
             onclick={() => (selected = "aka")}>About This Site</button
           >
           <button
-            class={selected === "eleanor" ? "selected" : ""}
+            aria-pressed={selected === "eleanor"}
             onclick={() => (selected = "eleanor")}>About Eleanor</button
           >
         </div>
@@ -84,8 +84,8 @@
     cursor: pointer;
   }
 
-  .selected {
-    transition: all 0.3s ease-in-out;
-    border-bottom: 0.125rem solid var(--primary);
+  button[aria-pressed="true"] {
+    border-bottom-color: var(--primary);
+    box-shadow: inset 0 -0.125rem var(--primary);
   }
 </style>

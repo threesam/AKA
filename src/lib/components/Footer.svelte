@@ -8,7 +8,7 @@
 
   let WordCloud = $state(null);
   onMount(async () => {
-    const mod = await import("$lib/components/WordCloud.svelte");
+    const mod = await import("#lib/components/WordCloud.svelte");
     WordCloud = mod.default;
   });
 </script>
@@ -46,7 +46,7 @@
           activism. Challenging apathy and inspiring action in the fight for
           justice. Learn more about <a
             href="/about"
-            class="text-[var(--primary)] hover:underline"
+            class="text-[var(--primary)] underline"
             data-sveltekit-preload-data="tap"
             >Art Killing Apathy and Eleanor Goldfield</a
           >.
@@ -95,12 +95,12 @@
       <div
         class="flex flex-col lg:flex-row justify-between items-center space-y-4 lg:space-y-0"
       >
-        <div class="text-sm text-gray-500 dark:text-gray-400">
+        <div class="text-sm text-gray-600 dark:text-gray-400">
           © 2014-{new Date().getFullYear()} Art Killing Apathy. All rights reserved.
         </div>
 
         <div
-          class="flex items-center space-x-6 text-sm text-gray-500 dark:text-gray-400"
+          class="flex items-center space-x-6 text-sm text-gray-600 dark:text-gray-400"
         >
           <a
             href="/privacy"

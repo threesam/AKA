@@ -1,10 +1,14 @@
 import client from "@mailchimp/mailchimp_marketing";
 import { json } from "@sveltejs/kit";
-import { env } from "$env/dynamic/private";
+import {
+  MAILCHIMP_API_KEY,
+  MAILCHIMP_SERVER_PREFIX,
+  MAILCHIMP_LIST_ID,
+} from "$app/env/private";
 
 client.setConfig({
-  apiKey: env.MAILCHIMP_API_KEY,
-  server: env.MAILCHIMP_SERVER_PREFIX,
+  apiKey: MAILCHIMP_API_KEY,
+  server: MAILCHIMP_SERVER_PREFIX,
 });
 
 // The old GET handler dumped the whole Mailchimp list (every subscriber's
@@ -27,18 +31,22 @@ export async function POST({ request }) {
     return json({ error: "invalid email" }, { status: 422 });
   }
 
+  if (
+    !MAILCHIMP_API_KEY.trim() ||
+    !MAILCHIMP_SERVER_PREFIX.trim() ||
+    !MAILCHIMP_LIST_ID.trim()
+  ) {
+    return json({ error: "subscribe failed" }, { status: 503 });
+  }
+
   try {
     // the API accepts the email in place of the MD5 subscriber hash
-    const member = await client.lists.setListMember(
-      env.MAILCHIMP_LIST_ID,
-      email,
-      {
-        email_address: email,
-        status_if_new: "pending",
-      },
-    );
+    const member = await client.lists.setListMember(MAILCHIMP_LIST_ID, email, {
+      email_address: email,
+      status_if_new: "pending",
+    });
     if (member.status === "unsubscribed") {
-      await client.lists.updateListMember(env.MAILCHIMP_LIST_ID, email, {
+      await client.lists.updateListMember(MAILCHIMP_LIST_ID, email, {
         status: "pending",
       });
     }

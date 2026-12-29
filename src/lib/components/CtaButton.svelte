@@ -8,13 +8,17 @@
    * target: Link target (e.g., '_blank' for external links)
    * rel: Link rel attribute (e.g., 'noopener noreferrer')
    */
-  export let type = "primary";
-  export let size = "md";
-  export let href = null;
-  export let onclick = null;
-  export let disabled = false;
-  export let target = null;
-  export let rel = null;
+  let {
+    type = "primary",
+    size = "md",
+    href = null,
+    onclick = null,
+    disabled = false,
+    target = null,
+    rel = null,
+    children,
+    ...rest
+  } = $props();
 
   const sizeClasses = {
     sm: "px-4 py-2 text-sm",
@@ -32,11 +36,11 @@
   const disabledClasses =
     "opacity-50 cursor-not-allowed hover:text-[var(--textColor)]";
 
-  const baseClasses = `
+  const baseClasses = $derived(`
     relative font-display font-weight-400 transition-colors duration-300 text-center text-decoration-none rounded-full
     ${sizeClasses[size]}
     ${disabled ? disabledClasses : typeClasses[type]}
-  `.trim();
+  `.trim());
 </script>
 
 {#if href}
@@ -44,20 +48,18 @@
     {href}
     {target}
     {rel}
-    class={baseClasses}
-    class:pointer-events-none={disabled}
-    {...$$restProps}
+    class={[baseClasses, { "pointer-events-none": disabled }]}
+    {...rest}
   >
-    <slot />
+    {@render children?.()}
   </a>
 {:else}
   <button
     {onclick}
     {disabled}
     class={baseClasses}
-    class:cursor-not-allowed={disabled}
-    {...$$restProps}
+    {...rest}
   >
-    <slot />
+    {@render children?.()}
   </button>
 {/if}

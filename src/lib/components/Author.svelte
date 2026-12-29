@@ -1,5 +1,5 @@
 <script>
-  export let author;
+  let { author } = $props();
 </script>
 
 <span>{author.name}</span>

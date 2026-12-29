@@ -1,9 +1,10 @@
 <script>
-  import ParticleCanvas from "$lib/components/ParticleCanvas.svelte";
-  import Banner from "$lib/components/Banner.svelte";
-  import CtaButton from "$lib/components/CtaButton.svelte";
+  import { page } from "$app/state";
+  import ParticleCanvas from "#lib/components/ParticleCanvas.svelte";
+  import Banner from "#lib/components/Banner.svelte";
+  import CtaButton from "#lib/components/CtaButton.svelte";
 
-  let { error, status } = $props();
+  const { error, status } = $derived(page);
 
   const isDevelopment = process.env.NODE_ENV === "development";
 
@@ -90,7 +91,7 @@
         </summary>
         <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg overflow-auto">
           <pre
-            class="text-sm text-gray-800 dark:text-gray-200 whitespace-pre-wrap">{error}</pre>
+            class="text-sm text-gray-800 dark:text-gray-200 whitespace-pre-wrap">{error.message}</pre>
         </div>
       </details>
     {/if}
@@ -100,7 +101,7 @@
   <div
     class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-center"
   >
-    <p class="text-sm text-gray-500 dark:text-gray-400">
+    <p class="text-sm text-gray-600 dark:text-gray-400">
       If this problem persists, please contact support.
     </p>
   </div>

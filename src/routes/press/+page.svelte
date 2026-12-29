@@ -2,14 +2,14 @@
   let { data } = $props();
   const { settings, press } = $derived(data);
 
-  import SEO from "$lib/components/SEO.svelte";
-  import { generateStructuredDataHTML } from "$lib/utils/structuredData";
+  import SEO from "#lib/components/SEO.svelte";
+  import { generateStructuredDataHTML } from "#lib/utils/structuredData.js";
 </script>
 
 <SEO
+  {...settings}
   title="Press"
   description="Press coverage and media appearances featuring Eleanor Goldfield"
-  {...settings}
 />
 
 <svelte:head>
@@ -473,7 +473,7 @@
   .spreaker-player {
     display: inline-block;
     background: var(--primary);
-    color: white;
+    color: var(--buttonTextColor);
     padding: 0.75rem 1.5rem;
     border-radius: 4px;
     font-weight: bold;

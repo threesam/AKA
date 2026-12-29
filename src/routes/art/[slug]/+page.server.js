@@ -1,4 +1,5 @@
-import { client } from "$lib/utils/sanity";
+import { error } from "@sveltejs/kit";
+import { client } from "#lib/utils/sanity.js";
 
 export async function load({ params: { slug } }) {
   const query = /* groq */ `*[_type == "post" && slug.current == $slug][0]{
@@ -62,6 +63,7 @@ export async function load({ params: { slug } }) {
   }`;
 
   const post = await client.fetch(query, { slug });
+  if (!post) error(404, "Not found");
 
   return {
     post,

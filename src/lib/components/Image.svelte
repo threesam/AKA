@@ -1,5 +1,5 @@
 <script>
-  import { urlFor } from "$lib/utils/sanity";
+  import { urlFor } from "#lib/utils/sanity.js";
 
   let { url, alt = "", caption, rounded = false } = $props();
 
@@ -9,9 +9,10 @@
 
   function parentWidth(node) {
     // Use requestAnimationFrame to avoid forced reflow
-    requestAnimationFrame(() => {
+    const frame = requestAnimationFrame(() => {
       width = node.parentElement.clientWidth;
     });
+    return () => cancelAnimationFrame(frame);
   }
 
   $effect(() => {
@@ -25,7 +26,7 @@
 
 <figure
   class="m-0 relative {rounded ? 'overflow-hidden' : ''}"
-  use:parentWidth
+  {@attach parentWidth}
   {width}
 >
   <img
