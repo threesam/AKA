@@ -91,7 +91,7 @@
         </summary>
         <div class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg overflow-auto">
           <pre
-            class="text-sm text-gray-800 dark:text-gray-200 whitespace-pre-wrap">{error}</pre>
+            class="text-sm text-gray-800 dark:text-gray-200 whitespace-pre-wrap">{error.message}</pre>
         </div>
       </details>
     {/if}
