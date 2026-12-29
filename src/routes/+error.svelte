@@ -101,7 +101,7 @@
   <div
     class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-center"
   >
-    <p class="text-sm text-gray-500 dark:text-gray-400">
+    <p class="text-sm text-gray-600 dark:text-gray-400">
       If this problem persists, please contact support.
     </p>
   </div>
