@@ -1,4 +1,5 @@
 <script>
+  import { prefersReducedMotion } from "svelte/motion";
   import { onMount } from "svelte";
 
   let navLinks = [
@@ -24,7 +25,7 @@
 
       window.scrollTo({
         top: elementPosition,
-        behavior: "smooth",
+        behavior: prefersReducedMotion.current ? "instant" : "smooth",
       });
     }
   };
@@ -60,7 +61,7 @@
           buttonRect.right > navRect.right
         ) {
           activeButton.scrollIntoView({
-            behavior: "smooth",
+            behavior: prefersReducedMotion.current ? "instant" : "smooth",
             block: "nearest",
             inline: "center",
           });
@@ -95,6 +96,7 @@
       {#each navLinks as link (link.id)}
         <button
           bind:this={buttonRefs[link.id]}
+          aria-current={activeSection === link.id ? "location" : undefined}
           onclick={() => scrollToSection(link.id)}
           data-umami-event="nav-click"
           data-umami-event-section={link.id}

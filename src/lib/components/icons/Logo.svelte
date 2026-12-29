@@ -2,50 +2,33 @@
   let { classes = "w-full" } = $props();
 </script>
 
-<div class="logo-container">
-  <!-- Dark mode logo -->
+<picture class="logo-container">
+  <source media="(prefers-color-scheme: dark)" srcset="/ArtKill-light.svg" />
   <img
-    class="{classes} dark-logo"
-    src="/ArtKill-light.svg"
-    alt="full logo for art killing apathy"
-    fetchpriority="high"
-    loading="eager"
-    referrerpolicy="no-referrer"
-  />
-  <!-- Light mode logo -->
-  <img
-    class="{classes} light-logo"
+    class={classes}
     src="/ArtKilling.svg"
-    alt="full logo for art killing apathy"
+    alt="Art Killing Apathy"
     fetchpriority="high"
     loading="eager"
     referrerpolicy="no-referrer"
   />
-</div>
+</picture>
 
 <style>
   .logo-container {
+    display: block;
     position: relative;
   }
 
-  /* Reserve the SVG viewBoxes before the browser receives the images. */
-  .dark-logo {
-    aspect-ratio: auto 581.3 / 92.5;
-    display: none;
-  }
-
-  .light-logo {
-    aspect-ratio: auto 571.9 / 92.5;
+  /* Reserve the selected SVG's viewBox while it loads. */
+  img {
     display: block;
+    aspect-ratio: auto 571.9 / 92.5;
   }
 
   @media (prefers-color-scheme: dark) {
-    .dark-logo {
-      display: block;
-    }
-
-    .light-logo {
-      display: none;
+    img {
+      aspect-ratio: auto 581.3 / 92.5;
     }
   }
 </style>

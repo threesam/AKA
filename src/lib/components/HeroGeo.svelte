@@ -26,9 +26,9 @@
   >
     <div class="max-w-5xl mx-auto text-center">
       <!-- Logo -->
-      <div class="mb-8">
+      <h1 class="mb-8">
         <Logo classes="w-auto max-w-md mx-auto" />
-      </div>
+      </h1>
 
       <!-- GEO-optimized Description -->
       <p
@@ -42,9 +42,9 @@
         <div
           class="bg-[var(--headerBackground)] backdrop-blur-sm rounded-lg p-6 border border-[var(--lineColor)]/20"
         >
-          <h3 class="text-xl font-display text-[var(--textColor)] mb-3">
+          <h2 class="text-xl font-display text-[var(--textColor)] mb-3">
             Radical Art
-          </h3>
+          </h2>
           <p class="text-[var(--textColor)] text-sm">
             Traditional and modern mediums with political messaging for
             liberation and justice
@@ -54,9 +54,9 @@
         <div
           class="bg-[var(--headerBackground)] backdrop-blur-sm rounded-lg p-6 border border-[var(--lineColor)]/20"
         >
-          <h3 class="text-xl font-display text-[var(--textColor)] mb-3">
+          <h2 class="text-xl font-display text-[var(--textColor)] mb-3">
             Creative Community
-          </h3>
+          </h2>
           <p class="text-[var(--textColor)] text-sm">
             Building connections through creative storytelling that challenges
             official narratives
@@ -66,9 +66,9 @@
         <div
           class="bg-[var(--headerBackground)] backdrop-blur-sm rounded-lg p-6 border border-[var(--lineColor)]/20"
         >
-          <h3 class="text-xl font-display text-[var(--textColor)] mb-3">
+          <h2 class="text-xl font-display text-[var(--textColor)] mb-3">
             Tactical Creativity
-          </h3>
+          </h2>
           <p class="text-[var(--textColor)] text-sm">
             Questioning systemic programming through joyful, creative, and
             radical expression
