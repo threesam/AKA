@@ -4,15 +4,16 @@
    */
   let { items = [] } = $props();
 
-  // Format date for display
+  // All cards use the same locale. Reuse the formatter across the strip.
+  const dateFormat = new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
   function formatDate(dateString) {
     if (!dateString) return "";
     const date = new Date(dateString);
-    return date.toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-    });
+    return Number.isNaN(date.getTime()) ? date.toString() : dateFormat.format(date);
   }
 </script>
 
@@ -36,7 +37,7 @@
                 data-sveltekit-preload-data="tap"
               >
                 <!-- Image Section -->
-                <div class="relative aspect-square">
+                <div class="relative aspect-square [content-visibility:auto]">
                   {#if item.image}
                     {#key item.image}
                       <img
