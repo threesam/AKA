@@ -1,4 +1,4 @@
-import { client } from "#lib/utils/sanity.js";
+import { client } from "#lib/utils/sanity.server.js";
 import { transform } from "#lib/utils/transform.js";
 
 export const prerender = false;
