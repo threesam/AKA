@@ -1,6 +1,6 @@
 <script>
   import { onMount } from "svelte";
-  import WordCloud from "wordcloud";
+  import { drawCloud } from "./draw-cloud.js";
 
   // Props using Svelte 5 runes
   let {
@@ -66,17 +66,16 @@
       shape,
       ...restProps,
     };
+    let stop;
     const frame = requestAnimationFrame(() => {
       canvas.width = width;
       canvas.height = height;
-      WordCloud(canvas, options);
+      stop = drawCloud(canvas, options);
     });
 
     return () => {
       cancelAnimationFrame(frame);
-      // Cancel just this canvas on resize, theme change or navigation.
-      // WordCloud.stop() would also stop the other visible cloud.
-      canvas.dispatchEvent(new Event("wordcloudstart"));
+      stop?.();
     };
   });
 </script>

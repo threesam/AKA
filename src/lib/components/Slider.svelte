@@ -1,20 +1,10 @@
 <script>
+  import { cardDate } from "#lib/utils/card-date.js";
+
   /**
    * items: Array of objects with title, slug, image, publishedAt, etc.
    */
   let { items = [] } = $props();
-
-  // All cards use the same locale. Reuse the formatter across the strip.
-  const dateFormat = new Intl.DateTimeFormat("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
-  function formatDate(dateString) {
-    if (!dateString) return "";
-    const date = new Date(dateString);
-    return Number.isNaN(date.getTime()) ? date.toString() : dateFormat.format(date);
-  }
 </script>
 
 {#if items.length > 0}
@@ -78,7 +68,7 @@
                       {item.title}
                     </h3>
                     <p class="text-xs text-gray-300">
-                      {formatDate(item.publishedAt)}
+                      {cardDate(item.publishedAt)}
                     </p>
                   </div>
                 </div>

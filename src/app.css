@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./fonts.css";
 
 /* Poem-specific prose styling */
 .prose-poem p,
@@ -20,8 +21,6 @@
     "Anton", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
-
-/* Font loading optimization - handled by Google Fonts with display=swap */
 
 :root {
   /* define colors as colors */
