@@ -46,7 +46,7 @@
           activism. Challenging apathy and inspiring action in the fight for
           justice. Learn more about <a
             href="/about"
-            class="text-[var(--primary)] hover:underline"
+            class="text-[var(--primary)] underline"
             data-sveltekit-preload-data="tap"
             >Art Killing Apathy and Eleanor Goldfield</a
           >.
