@@ -28,11 +28,14 @@
     position: relative;
   }
 
+  /* Reserve the SVG viewBoxes before the browser receives the images. */
   .dark-logo {
+    aspect-ratio: auto 581.3 / 92.5;
     display: none;
   }
 
   .light-logo {
+    aspect-ratio: auto 571.9 / 92.5;
     display: block;
   }
 
