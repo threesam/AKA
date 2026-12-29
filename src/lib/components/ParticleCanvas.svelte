@@ -8,14 +8,12 @@
   const PARTICLE_SPEED = 0.25;
 
   let canvas = $state(null);
-  let ctx = $state(null);
-  let frameId = $state(null);
-
-  let width = $state(0);
-  let height = $state(0);
-  let dpr = $state(1);
-
-  let particles = $state([]);
+  // Only the canvas participates in the template. Keep frame data out of
+  // the reactive graph, especially in the pairwise line drawing loop.
+  let ctx;
+  let width = 0;
+  let height = 0;
+  let particles = [];
 
   function readCSSVar(name, target) {
     if (!browser) return "";
@@ -83,7 +81,7 @@
     width = window.innerWidth;
     height = window.innerHeight;
 
-    dpr = window.devicePixelRatio || 1;
+    const dpr = window.devicePixelRatio || 1;
 
     canvas.width = width * dpr;
     canvas.height = height * dpr;
@@ -121,7 +119,9 @@
       Math.max(width, height) / 3
     );
 
+    const limit = threshold * threshold;
     ctx.lineWidth = 1.5;
+    ctx.strokeStyle = `rgb(${pr}, ${pg}, ${pb})`;
 
     for (let i = 0; i < particles.length; i++) {
       const a = particles[i];
@@ -129,14 +129,11 @@
         const b = particles[j];
         const dx = a.x - b.x;
         const dy = a.y - b.y;
-        const dist = Math.hypot(dx, dy);
+        const distanceSquared = dx * dx + dy * dy;
 
-        if (dist <= threshold) {
-          const alpha = 1 - dist / threshold;
-          ctx.strokeStyle = `rgba(${pr}, ${pg}, ${pb}, ${Math.min(
-            0.65,
-            alpha * 0.8
-          )})`;
+        if (distanceSquared <= limit) {
+          const alpha = 1 - Math.sqrt(distanceSquared) / threshold;
+          ctx.globalAlpha = Math.min(0.65, alpha * 0.8);
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
@@ -144,35 +141,34 @@
         }
       }
     }
-  }
-
-  function animate() {
-    draw();
-    frameId = requestAnimationFrame(animate);
-  }
-
-  function handleVisibility() {
-    if (!browser) return;
-    if (document.hidden) {
-      cancelAnimationFrame(frameId);
-    } else {
-      frameId = requestAnimationFrame(animate);
-    }
+    ctx.globalAlpha = 1;
   }
 
   $effect(() => {
-    if (!browser || prefersReducedMotion.current) return;
+    if (!browser || !canvas || prefersReducedMotion.current) return;
+
+    let frameId;
+    function animate() {
+      draw();
+      frameId = requestAnimationFrame(animate);
+    }
+
+    // One loop per effect, including after tab switches. Cleanup stops
+    // this exact loop when reduced motion is enabled or the page changes.
+    function syncVisibility() {
+      cancelAnimationFrame(frameId);
+      if (!document.hidden) frameId = requestAnimationFrame(animate);
+    }
 
     resizeCanvas();
-    frameId = requestAnimationFrame(animate);
-
+    syncVisibility();
     window.addEventListener("resize", resizeCanvas, { passive: true });
-    document.addEventListener("visibilitychange", handleVisibility);
+    document.addEventListener("visibilitychange", syncVisibility);
 
     return () => {
       cancelAnimationFrame(frameId);
       window.removeEventListener("resize", resizeCanvas);
-      document.removeEventListener("visibilitychange", handleVisibility);
+      document.removeEventListener("visibilitychange", syncVisibility);
     };
   });
 </script>
