@@ -31,6 +31,14 @@ export async function POST({ request }) {
     return json({ error: "invalid email" }, { status: 422 });
   }
 
+  if (
+    !MAILCHIMP_API_KEY.trim() ||
+    !MAILCHIMP_SERVER_PREFIX.trim() ||
+    !MAILCHIMP_LIST_ID.trim()
+  ) {
+    return json({ error: "subscribe failed" }, { status: 503 });
+  }
+
   try {
     // the API accepts the email in place of the MD5 subscriber hash
     const member = await client.lists.setListMember(MAILCHIMP_LIST_ID, email, {
