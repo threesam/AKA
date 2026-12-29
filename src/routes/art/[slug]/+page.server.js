@@ -1,3 +1,4 @@
+import { error } from "@sveltejs/kit";
 import { client } from "#lib/utils/sanity.js";
 
 export async function load({ params: { slug } }) {
@@ -62,6 +63,7 @@ export async function load({ params: { slug } }) {
   }`;
 
   const post = await client.fetch(query, { slug });
+  if (!post) error(404, "Not found");
 
   return {
     post,
