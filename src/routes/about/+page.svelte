@@ -49,12 +49,10 @@
         <div class="flex gap-4 mb-6 px-6">
           <button
             aria-pressed={selected === "aka"}
-            class={selected === "aka" ? "selected" : ""}
             onclick={() => (selected = "aka")}>About This Site</button
           >
           <button
             aria-pressed={selected === "eleanor"}
-            class={selected === "eleanor" ? "selected" : ""}
             onclick={() => (selected = "eleanor")}>About Eleanor</button
           >
         </div>
@@ -86,8 +84,8 @@
     cursor: pointer;
   }
 
-  .selected {
-    transition: all 0.3s ease-in-out;
-    border-bottom: 0.125rem solid var(--primary);
+  button[aria-pressed="true"] {
+    border-bottom-color: var(--primary);
+    box-shadow: inset 0 -0.125rem var(--primary);
   }
 </style>

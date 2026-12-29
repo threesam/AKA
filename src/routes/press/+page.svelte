@@ -473,7 +473,7 @@
   .spreaker-player {
     display: inline-block;
     background: var(--primary);
-    color: white;
+    color: var(--buttonTextColor);
     padding: 0.75rem 1.5rem;
     border-radius: 4px;
     font-weight: bold;
