@@ -48,10 +48,12 @@
       <div class="mb-8">
         <div class="flex gap-4 mb-6 px-6">
           <button
+            aria-pressed={selected === "aka"}
             class={selected === "aka" ? "selected" : ""}
             onclick={() => (selected = "aka")}>About This Site</button
           >
           <button
+            aria-pressed={selected === "eleanor"}
             class={selected === "eleanor" ? "selected" : ""}
             onclick={() => (selected = "eleanor")}>About Eleanor</button
           >

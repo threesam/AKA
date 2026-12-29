@@ -7,9 +7,9 @@
 </script>
 
 <SEO
+  {...settings}
   title="Press"
   description="Press coverage and media appearances featuring Eleanor Goldfield"
-  {...settings}
 />
 
 <svelte:head>
