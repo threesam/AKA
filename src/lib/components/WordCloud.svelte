@@ -63,8 +63,6 @@
       gridSize: Math.max(3, Math.floor(Math.min(width, height) / 50)),
       minSize: 1,
       weightFactor: 5,
-      // Give scrolling and input time between the library's text rasterizations.
-      wait: 8,
       shape,
       ...restProps,
     };
