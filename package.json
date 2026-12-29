@@ -32,11 +32,12 @@
     "svelte-seo": "2.0.0",
     "tailwindcss": "4.3.5",
     "title-case-minors": "1.0.0",
-    "typescript": "6.0.3",
+    "typescript": "7.1.2",
     "vite": "8.4.6",
     "wordcloud": "1.2.3"
   },
   "devDependencies": {
+    "@sveltejs/ts-content-mapper": "0.2.2",
     "prettier": "3.10.3"
   }
 }

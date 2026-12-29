@@ -4,5 +4,10 @@
   "exclude": ["src/service-worker.js"],
   "compilerOptions": {
     "checkJs": false
-  }
+  },
+  "contentMappers": [
+    {
+      "package": "@sveltejs/ts-content-mapper"
+    }
+  ]
 }
