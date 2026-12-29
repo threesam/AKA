@@ -7,6 +7,7 @@ import tailwindcss from "@tailwindcss/vite";
 // default chunking already splits the runtime out.
 /** @type {import('vite').UserConfig} */
 const config = {
+  worker: { format: "es" },
   plugins: [sveltekit({ adapter: adapter() }), tailwindcss()],
 };
 

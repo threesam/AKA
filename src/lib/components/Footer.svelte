@@ -1,16 +1,10 @@
 <script>
   import SubscribeForm from "../components/SubscribeForm.svelte";
   import SocialLinks from "../components/SocialLinks.svelte";
-  import { onMount } from "svelte";
+  import WordCloud from "./WordCloud.svelte";
   import Logo from "./icons/Logo.svelte";
 
   let { transformedWords = [] } = $props();
-
-  let WordCloud = $state(null);
-  onMount(async () => {
-    const mod = await import("#lib/components/WordCloud.svelte");
-    WordCloud = mod.default;
-  });
 </script>
 
 <footer
@@ -18,14 +12,12 @@
 >
   <!-- Word Cloud Background -->
   <div class="absolute inset-0 w-screen h-full z-0">
-    {#if WordCloud}
-      <WordCloud
-        words={transformedWords}
-        opacity={0.05}
-        className="w-full h-full"
-        shape="circle"
-      />
-    {/if}
+    <WordCloud
+      words={transformedWords}
+      opacity={0.05}
+      className="w-full h-full"
+      shape="circle"
+    />
   </div>
 
   <!-- Footer Content -->
