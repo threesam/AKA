@@ -21,6 +21,7 @@
 
     <div class="px-6">
       <Banner
+        heading="h1"
         title="Terms of Use"
         description="Last updated: {new Date().toLocaleDateString('en-US', {
           year: 'numeric',

@@ -1,5 +1,5 @@
 <script>
-  let { title, description, position = "center" } = $props();
+  let { title, description, heading = "h2", position = "center" } = $props();
 
   const positionClasses = {
     left: "items-start text-left",
@@ -15,9 +15,9 @@
 </script>
 
 <div class="flex flex-col w-full gap-4 py-12 {positionClasses[position]}">
-  <h2 class="font-display text-5xl lg:text-7xl">
+  <svelte:element this={heading} class="font-display text-5xl lg:text-7xl">
     {title || "Section"}
-  </h2>
+  </svelte:element>
   {#if description}
     <p
       class="text-[var(--textColor)] dark:text-gray-300 max-w-xl text-lg lg:text-xl {textAlignment[

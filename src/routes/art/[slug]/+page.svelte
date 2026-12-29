@@ -1,4 +1,5 @@
 <script>
+  import { prefersReducedMotion } from "svelte/motion";
   import { format, parseISO } from "date-fns";
   import BackButton from "#lib/components/BackButton.svelte";
   import Banner from "#lib/components/Banner.svelte";
@@ -42,7 +43,11 @@
           class="relative h-[50vh] w-full overflow-hidden shadow-lg bg-[var(--background)]"
         >
           <img
-            in:scale={{ duration: 2000, start: 1.1, opacity: 0.2 }}
+            in:scale={{
+              duration: prefersReducedMotion.current ? 0 : 2000,
+              start: 1.1,
+              opacity: 0.2,
+            }}
             src={post.image + "?auto=format&quality=90&h=600"}
             alt={post.alt || post.title || "Image"}
             class="absolute top-0 left-0 object-cover w-full h-full"
@@ -56,7 +61,7 @@
 
     <!-- Title banner -->
     <div class="border-b border-t border-[var(--lineColor)] px-6">
-      <Banner title={post.title} position="center" />
+      <Banner heading="h1" title={post.title} position="center" />
     </div>
 
     <!-- Go back button -->

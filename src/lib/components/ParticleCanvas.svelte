@@ -1,4 +1,5 @@
 <script>
+  import { prefersReducedMotion } from "svelte/motion";
   import { browser } from "$app/env";
 
   const MAX_PARTICLES = 120;
@@ -160,7 +161,7 @@
   }
 
   $effect(() => {
-    if (!browser) return;
+    if (!browser || prefersReducedMotion.current) return;
 
     resizeCanvas();
     frameId = requestAnimationFrame(animate);
@@ -177,6 +178,7 @@
 </script>
 
 <canvas
+  aria-hidden="true"
   bind:this={canvas}
   class="fixed inset-0 -z-10 w-screen h-screen pointer-events-none"
 ></canvas>

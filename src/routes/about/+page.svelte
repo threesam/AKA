@@ -1,4 +1,5 @@
 <script>
+  import { prefersReducedMotion } from "svelte/motion";
   import { blur } from "svelte/transition";
   import SEO from "#lib/components/SEO.svelte";
   import Banner from "#lib/components/Banner.svelte";
@@ -38,6 +39,7 @@
 
     <div class="px-6">
       <Banner
+        heading="h1"
         title="About"
         description="Learn about Art Killing Apathy and Eleanor Goldfield"
         position="left"
@@ -58,11 +60,11 @@
         </div>
 
         {#if selected === "aka"}
-          <div in:blur>
+          <div in:blur={{ duration: prefersReducedMotion.current ? 0 : 400 }}>
             <PortableText value={aka.excerpt} />
           </div>
         {:else if selected === "eleanor"}
-          <div in:blur>
+          <div in:blur={{ duration: prefersReducedMotion.current ? 0 : 400 }}>
             <PortableText value={author.bio} />
           </div>
         {/if}

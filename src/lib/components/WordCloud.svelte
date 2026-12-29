@@ -85,6 +85,7 @@
   class="relative w-full h-full overflow-hidden {className}"
 >
   <canvas
+    aria-hidden="true"
     bind:this={canvasElement}
     class="absolute inset-0 w-full h-full"
     style="opacity: {opacity};"
