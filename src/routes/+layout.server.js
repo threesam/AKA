@@ -3,7 +3,9 @@ import { transform } from "#lib/utils/transform.js";
 
 export const prerender = false;
 
-export async function load() {
+export async function load({ route }) {
+  // Only the landing page and individual posts show related work.
+  const showSliders = route.id === "/" || route.id === "/art/[slug]";
   try {
     const siteSettings = /* groq */ `*[_type == "siteSettings"][0]{
       title,
@@ -20,7 +22,6 @@ export async function load() {
     const words = /* groq */ `*[_type == "post"]{title, "title": body[0].children[0].text}`;
 
     const articles = /* groq */ `*[_type == 'post' && ('articles' in categories[]->slug.current)]|order(publishedAt desc){
-      "id": _id,
       "slug": slug.current,
       title,
       "image": featuredMedia.asset->url,
@@ -30,7 +31,6 @@ export async function load() {
 
     // Pull poetry and spoken word for slider
     const poetryAndSpokenWord = /* groq */ `*[_type == 'post' && ('poetry-and-spoken-word' in categories[]->slug.current)]|order(publishedAt desc){
-      "id": _id,
       "slug": slug.current,
       title,
       "image": featuredMedia.asset->url,
@@ -41,8 +41,8 @@ export async function load() {
     const query = `{
       "settings": ${siteSettings},
       "words": ${words},
-      "articles": ${articles},
-      "poetryAndSpokenWord": ${poetryAndSpokenWord}
+      "articles": ${showSliders ? articles : "[]"},
+      "poetryAndSpokenWord": ${showSliders ? poetryAndSpokenWord : "[]"}
     }`;
 
     const data = await client.fetch(query);
