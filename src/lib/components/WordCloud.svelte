@@ -1,6 +1,5 @@
 <script>
-  import { onMount, onDestroy } from "svelte";
-  import { fade } from "svelte/transition";
+  import { onMount } from "svelte";
   import WordCloud from "wordcloud";
 
   // Props using Svelte 5 runes
@@ -15,127 +14,72 @@
   // State using Svelte 5 runes
   let canvasElement = $state(null);
   let containerElement = $state(null);
-  let wordCloudInstance = $state(null);
-  let isInitialized = $state(false);
-
-  // Dark mode detection using CSS media query
+  let near = $state(false);
   let isDark = $state(false);
-
-  function updateDarkMode() {
-    if (typeof window !== "undefined") {
-      isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    }
-  }
-
-  // Resize observer for responsive behavior
-  let resizeObserver = $state(null);
-
-  // Initialize word cloud
-  function initializeWordCloud() {
-    if (!canvasElement || !containerElement || !words.length) return;
-
-    // Clear existing word cloud
-    if (wordCloudInstance) {
-      wordCloudInstance = null;
-    }
-
-    // Use requestAnimationFrame to avoid forced reflow
-    requestAnimationFrame(() => {
-      // Get container dimensions
-      const rect = containerElement.getBoundingClientRect();
-      const width = rect.width;
-      const height = rect.height;
-
-      if (width === 0 || height === 0) return;
-
-      // Set canvas dimensions
-      canvasElement.width = width;
-      canvasElement.height = height;
-
-      // Calculate grid size based on container size
-      const gridSize = Math.min(width, height) / 50;
-
-      // Color scheme based on theme
-      const colors = isDark
-        ? { primary: "#e5e7eb", background: "#000000" }
-        : { primary: "#374151", background: "#ffffff" };
-
-      // Create word cloud
-      wordCloudInstance = WordCloud(canvasElement, {
-        list: words,
-        color: colors.primary,
-        backgroundColor: colors.background,
-        fontFamily: "anton",
-        gridSize: Math.max(3, Math.floor(gridSize)),
-        minSize: 1,
-        weightFactor: 5,
-        shape,
-        ...restProps,
-      });
-
-      isInitialized = true;
-    });
-  }
-
-  // Handle theme changes
-  $effect(() => {
-    if (isInitialized) {
-      initializeWordCloud();
-    }
-  });
-
-  // React to dark mode changes
-  $effect(() => {
-    if (isDark !== undefined && isInitialized) {
-      initializeWordCloud();
-    }
-  });
-
-  // Handle words changes
-  $effect(() => {
-    if (words.length > 0) {
-      initializeWordCloud();
-    }
-  });
+  let width = $state(0);
+  let height = $state(0);
 
   onMount(() => {
-    // Initialize dark mode detection
-    updateDarkMode();
+    const theme = window.matchMedia("(prefers-color-scheme: dark)");
+    const change = () => { isDark = theme.matches; };
+    change();
+    theme.addEventListener("change", change);
 
-    // Listen for dark mode changes
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    const handleChange = (e) => {
-      isDark = e.matches;
-    };
-    mediaQuery.addEventListener("change", handleChange);
-
-    // Set up resize observer
-    resizeObserver = new ResizeObserver(() => {
-      if (isInitialized) {
-        initializeWordCloud();
-      }
+    const resize = new ResizeObserver(([entry]) => {
+      width = Math.floor(entry.contentRect.width);
+      height = Math.floor(entry.contentRect.height);
     });
+    resize.observe(containerElement);
 
-    if (containerElement) {
-      resizeObserver.observe(containerElement);
+    // The hero and footer share this component. Only allocate a cloud as
+    // it approaches the viewport. Keep completed artwork when scrolling back.
+    let observer;
+    if (typeof IntersectionObserver === "undefined") {
+      near = true;
+    } else {
+      observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          near = true;
+          observer.disconnect();
+        }
+      }, { rootMargin: "300px" });
+      observer.observe(containerElement);
     }
-
-    // Initial setup
-    initializeWordCloud();
-
-    // Cleanup listener
     return () => {
-      mediaQuery.removeEventListener("change", handleChange);
+      observer?.disconnect();
+      resize.disconnect();
+      theme.removeEventListener("change", change);
     };
   });
 
-  onDestroy(() => {
-    if (resizeObserver) {
-      resizeObserver.disconnect();
-    }
-    if (wordCloudInstance) {
-      wordCloudInstance = null;
-    }
+  $effect(() => {
+    if (!near || !width || !height || !words.length) return;
+    const canvas = canvasElement;
+    const options = {
+      list: words,
+      color: isDark ? "#e5e7eb" : "#374151",
+      backgroundColor: isDark ? "#000000" : "#ffffff",
+      fontFamily: "anton",
+      gridSize: Math.max(3, Math.floor(Math.min(width, height) / 50)),
+      minSize: 1,
+      weightFactor: 5,
+      // Give scrolling and input time between the library's text rasterizations.
+      wait: 8,
+      shape,
+      ...restProps,
+    };
+    const frame = requestAnimationFrame(() => {
+      canvas.width = width;
+      canvas.height = height;
+      WordCloud(canvas, options);
+    });
+
+    return () => {
+      cancelAnimationFrame(frame);
+      // Cancel just this canvas on resize, theme change or navigation.
+      // WordCloud.stop() would also stop the other visible cloud.
+      canvas.dispatchEvent(new Event("wordcloudstart"));
+    };
   });
 </script>
 
