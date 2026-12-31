@@ -1,4 +1,5 @@
-import { error } from "@sveltejs/kit";
+import { error, redirect } from "@sveltejs/kit";
+import { movedTo } from "#lib/utils/moved.js";
 import { client } from "#lib/utils/sanity.server.js";
 
 export async function load({ params: { slug } }) {
@@ -64,7 +65,11 @@ export async function load({ params: { slug } }) {
   }`;
 
   const post = await client.fetch(query, { slug });
-  if (!post) error(404, "Not found");
+  if (!post) {
+    const destination = movedTo(slug);
+    if (destination) redirect(308, destination);
+    error(404, "Not found");
+  }
 
   return {
     post,
